@@ -1,0 +1,10 @@
+{
+  "name": "sleigh-ridetronica",
+  "private": true,
+  "scripts": {
+    "render": "node render.cjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.0.9"
+  }
+}

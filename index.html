@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sleigh Ridetronica</title>
+    <style>
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background: black;
+      }
+      canvas {
+        display: block;
+        width: min(100vw, 100vh * 16 / 9);
+        height: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas width="1920" height="1080"></canvas>
+    <script src="data.js"></script>
+    <script src="sleigh.js"></script>
+    <script>
+      (() => {
+        'use strict';
+        const { draw, frames, fps, leadSeconds } = window.Sleigh;
+        const ctx = document.querySelector('canvas').getContext('2d');
+        const duration = frames / fps;
+        const requested = new URLSearchParams(location.search).get('frame');
+
+        // A still frame needs neither a playback clock nor an audio file.
+        if (requested !== null) {
+          const frame = Math.trunc(Number(requested)) || 0;
+          draw(ctx, Math.max(0, Math.min(frame, frames - 1)));
+          window.__ready = true;
+          return;
+        }
+
+        let audio;
+        let playing = false;
+        let position = 0;
+        let previousTime = 0;
+        let animation;
+        let visibleFrame = 0;
+        draw(ctx, visibleFrame);
+
+        function pause() {
+          playing = false;
+          cancelAnimationFrame(animation);
+          audio?.pause();
+        }
+
+        function tick() {
+          const now = performance.now();
+          position += (now - previousTime) / 1000;
+          previousTime = now;
+
+          // Follow the music after the lead-in. The clock covers any silent tail.
+          if (audio && position >= leadSeconds && !audio.ended) {
+            if (audio.paused) {
+              audio.play().catch((error) => {
+                if (error.name !== 'AbortError') audio = null;
+              });
+            }
+            position = leadSeconds + audio.currentTime;
+          }
+
+          const frame = Math.min(frames - 1, Math.floor(position * fps));
+          if (frame !== visibleFrame) {
+            draw(ctx, frame);
+            visibleFrame = frame;
+          }
+          if (position >= duration) pause();
+          else animation = requestAnimationFrame(tick);
+        }
+
+        function toggle() {
+          if (playing) return pause();
+          if (position >= duration) {
+            position = 0;
+            if (audio) audio.currentTime = 0;
+          }
+          // Load the optional track on the first user gesture.
+          if (audio === undefined) {
+            audio = new Audio();
+            audio.onerror = () => { audio = null; };
+            audio.src = 'audio/sorisuberi-nika.mp3';
+          }
+          playing = true;
+          previousTime = performance.now();
+          tick();
+        }
+
+        window.addEventListener('click', toggle);
+        window.addEventListener('keydown', (event) => {
+          if (event.code !== 'Space') return;
+          event.preventDefault();
+          if (!event.repeat) toggle();
+        });
+      })();
+    </script>
+  </body>
+</html>
