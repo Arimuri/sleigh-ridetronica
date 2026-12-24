@@ -42,22 +42,18 @@ node render.cjs
 
 # Sleigh Ridetronica
 
-The JavaScript program that draws the visuals for "Sorisuberi-nika" (Sleigh Ridetronica), a track by in the blue shirt.
+The JavaScript program that draws the visuals for "Sorisuberi-nika" (Sleigh Ridetronica) by in the blue shirt.
 
 Video: https://youtu.be/U4C79eaQOfM
 
-Thin white lines on deep green paper: a sled slides down a snowy slope, jumps off bumps, and finally crashes into a big Christmas tree.
-
 ## How it works
 
-- The video is 1920×1080 at 12 fps, 444 frames (37 seconds). No image or video assets are used; everything is drawn with Canvas 2D strokes.
-- The drawing code is a function that takes a frame number and draws that frame. It keeps no state between frames, so any frame can be drawn on its own and every render gives the same picture.
-- Sync with the music comes from a list of note-onset times (`data.js`) prepared in advance by analysing the track. The jumps, the ornaments left on the snow and the coloured afterimages are all scheduled from that list.
+- The video is 1920×1080 at 12 fps, 444 frames (37 seconds). Everything is drawn with Canvas 2D strokes.
+- Sync with the music comes from a timing table (`data.js`) prepared in advance by analysing the track. When the sled jumps, when ornaments are placed and when the coloured afterimages appear are all calculated from this table.
 
-## Watch
+## Play
 
 Open `index.html` in a browser, then click or press the space bar to play.
-
 The audio of the track is not included in this repository, so playback is silent.
 
 ## Render a video
@@ -82,4 +78,4 @@ This writes `out/sleigh-ridetronica.mp4`. If you have the audio file, `node rend
 
 ## About the music
 
-The original piece is "Sleigh Ride" composed by Leroy Anderson. This repository contains no audio and no score. `data.js` holds only when notes start and how long they last, not their pitches.
+The original piece is "Sleigh Ride" composed by Leroy Anderson. This repository contains no audio and no score. `data.js` holds only when notes start and how long they last.
