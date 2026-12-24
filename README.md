@@ -2,6 +2,8 @@
 
 in the blue shirt による「そりすべりニカ」の映像を描いている JavaScript のプログラムです。
 
+動画: https://youtu.be/U4C79eaQOfM
+
 ## 仕組み
 
 - 映像は 1920×1080・12fps・444コマ（37秒）です。すべて Canvas 2D の線で描いています。
@@ -41,6 +43,8 @@ node render.cjs
 # Sleigh Ridetronica
 
 The JavaScript program that draws the visuals for "Sorisuberi-nika" (Sleigh Ridetronica), a track by in the blue shirt.
+
+Video: https://youtu.be/U4C79eaQOfM
 
 Thin white lines on deep green paper: a sled slides down a snowy slope, jumps off bumps, and finally crashes into a big Christmas tree.
 
